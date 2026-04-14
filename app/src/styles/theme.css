@@ -1,0 +1,57 @@
+:root {
+  --bg: #1e1e1e;
+  --bg-2: #252526;
+  --bg-3: #2d2d30;
+  --bg-hover: #2a2d2e;
+  --bg-active: #37373d;
+  --border: #333333;
+  --border-2: #3c3c3c;
+  --fg: #cccccc;
+  --fg-dim: #858585;
+  --fg-bright: #ffffff;
+  --accent: #007acc;
+  --green: #4ec9b0;
+  --git-modified: #e2c08d;
+  --git-added: #81b88b;
+
+  font-family: "SF Mono", Menlo, Monaco, monospace;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--bg);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.icon-btn {
+  color: var(--fg-dim);
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+.icon-btn:hover { color: var(--fg-bright); background: var(--bg-hover); }
+.icon-btn.active { color: var(--fg-bright); background: var(--bg-active); }
+.icon-btn svg { width: 16px; height: 16px; display: block; }
