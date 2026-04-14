@@ -6,22 +6,17 @@ import { bracketMatching, indentOnInput } from "@codemirror/language";
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { javascript } from "@codemirror/lang-javascript";
 import { oneDark } from "@codemirror/theme-one-dark";
+import { useWorkspace } from "../state/workspace";
 
-const PLACEHOLDER = `// plume — Phase 1 骨組み
-// エディタ本体は CodeMirror 6 を使用
-// Phase 2 でファイル開閉・保存を実装します
-
-import { useState } from "react";
-
-export function Example() {
-  const [count, setCount] = useState(0);
-  return <button onClick={() => setCount(count + 1)}>{count}</button>;
-}
+const PLACEHOLDER = `// plume
+// 左のツリーでファイルを選択するとここに内容が表示されます。
 `;
 
 export function EditorPane() {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
+  const currentFile = useWorkspace((s) => s.currentFile);
+  const currentContent = useWorkspace((s) => s.currentContent);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -48,8 +43,23 @@ export function EditorPane() {
     const view = new EditorView({ state, parent: containerRef.current });
     viewRef.current = view;
 
-    return () => view.destroy();
+    return () => {
+      view.destroy();
+      viewRef.current = null;
+    };
   }, []);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    const next = currentContent ?? PLACEHOLDER;
+    if (view.state.doc.toString() === next) return;
+    view.dispatch({
+      changes: { from: 0, to: view.state.doc.length, insert: next },
+      selection: { anchor: 0 },
+      scrollIntoView: false,
+    });
+  }, [currentFile, currentContent]);
 
   return <div ref={containerRef} className="editor-host" />;
 }
